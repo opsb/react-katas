@@ -6,7 +6,8 @@ Learn React 19 one failing test at a time.
 
 ```sh
 pnpm install
-pnpm test
+./run-katas          # watch mode (default)
+./run-katas --run    # one-shot run
 ```
 
 Vitest starts in watch mode. The runner is configured to:

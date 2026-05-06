@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run the kata test suite. Defaults to watch mode — save a kata src file
+# and the runner advances to the next failure (bail:1 + ordered sequencer
+# are configured in vitest.config.ts).
+#
+# Pass --run for a one-shot run, or any other vitest flag.
+set -euo pipefail
+cd "$(dirname "$0")"
+exec pnpm exec vitest "$@"
