@@ -1,9 +1,16 @@
 // Kata 06 — Events
+import { JSX } from "react";
 
-type Props = { onPick: (color: string) => void }
+type Props = { onPick: (color: string) => void };
 
-export function ColorPicker(_props: Props) {
-  // TODO: render three <button>s labelled "red", "green", "blue".
-  // Clicking each calls onPick with that color string.
-  return null
+const colours = ["red", "green", "blue"];
+
+export function ColorPicker({ onPick }: Props): JSX.Element {
+  return (
+    <>
+      {colours.map((colour) => {
+        return <button key={colour} onClick={() => onPick(colour)}>{colour}</button>;
+      })}
+    </>
+  );
 }

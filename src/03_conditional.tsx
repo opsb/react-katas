@@ -2,9 +2,21 @@
 
 type Props = { isLoggedIn: boolean; isAdmin: boolean }
 
-export function Banner(_props: Props) {
-  // TODO: render <p>Welcome back!</p> when isLoggedIn is true,
-  //       otherwise <p>Please sign in</p>.
-  // TODO: also render <p>Admin tools</p> only when isAdmin is true.
-  return null
+export function Banner({isLoggedIn, isAdmin}: Props) {
+  return isLoggedIn ? <LoggedIn isAdmin={isAdmin} /> : <LoggedOut />
 }
+
+function LoggedOut() {
+  return (<p>Please sign in</p>)
+}
+
+function LoggedIn({isAdmin} : {isAdmin : boolean}) {
+  return (
+    <>
+    <p>Welcome back!</p>
+    {isAdmin && <p>Admin tools</p>}
+    </>
+  )
+}
+
+

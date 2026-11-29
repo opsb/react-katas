@@ -8,6 +8,8 @@ import type { Ref } from 'react'
 type Props = { ref?: Ref<HTMLInputElement>; placeholder?: string }
 
 export function FancyInput(_props: Props) {
-  // TODO: destructure `ref` from props and forward it onto an <input ref={ref} />.
+  // A text field that exposes its underlying DOM node to the parent.
+  // Pull `ref` straight off props and hand it to the input — in
+  // React 19 there's nothing else to do.
   return null
 }

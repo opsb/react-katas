@@ -7,10 +7,10 @@ type Props = { children: ReactNode; fallback: ReactNode }
 type State = { hasError: boolean }
 
 export class ErrorBoundary extends Component<Props, State> {
-  // TODO: implement a class error boundary.
-  // - state: { hasError: false }
-  // - static getDerivedStateFromError -> { hasError: true }
-  // - render: when hasError, render `fallback`; otherwise `children`.
+  // A safety net for descendants. While they're rendering happily,
+  // it shows them through. If any of them throws while rendering,
+  // it catches the error and shows `fallback` instead.
+  // (Has to be a class — error boundaries still have no hooks API.)
   state: State = { hasError: false }
   render() { return this.props.children }
 }

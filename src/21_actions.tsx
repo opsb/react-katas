@@ -5,8 +5,9 @@
 type Props = { onSubmit: (name: string) => Promise<void> }
 
 export function NameForm(_props: Props) {
-  // TODO: render <form action={action}> with an <input name="name"> and a submit button.
-  // Define action as: async (formData) => { await onSubmit(formData.get('name') as string) }
-  // Pass it directly to <form action={action}>.
+  // A form with a single field called "name" and a submit button.
+  // When the user submits it, pull the typed-in name out of the
+  // form data and hand it to the parent's `onSubmit` callback
+  // (which returns a promise — React tracks pending state for free).
   return null
 }

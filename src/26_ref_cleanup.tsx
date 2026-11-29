@@ -10,8 +10,12 @@ type Props = {
 }
 
 export function Tracked(_props: Props) {
-  // TODO: render <div ref={node => { ... }}>watched</div> only when visible.
-  // The ref callback should call onAttach(node) on attach
-  //   and return a cleanup that calls onDetach().
+  // A small element labelled "watched", on screen only while
+  // `visible` is true. When it shows up in the DOM, `onAttach` is
+  // called with the element. When it goes away — because `visible`
+  // flipped to false, or the component itself unmounted —
+  // `onDetach` is called.
+  // (React 19 lets a ref callback return a cleanup function.
+  // That's the whole point of the kata.)
   return null
 }

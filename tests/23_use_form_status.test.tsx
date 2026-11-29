@@ -7,15 +7,63 @@ it('disables the button while the action is pending', async () => {
   let resolve: () => void = () => {}
   const onSubmit = () => new Promise<void>((r) => { resolve = r })
 
-  render(<SaveForm onSubmit={onSubmit} />)
-  const button = screen.getByRole('button')
-  expect(button).not.toBeDisabled()
-  expect(button).toHaveTextContent('Save')
+  const { container } = render(<SaveForm onSubmit={onSubmit} />)
 
-  await user.click(button)
-  expect(await screen.findByRole('button', { name: /saving/i })).toBeDisabled()
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <form>
+        <input
+          name="x"
+          type="text"
+          value=""
+        />
+        <button
+          type="submit"
+        >
+          Save
+        </button>
+      </form>
+    </div>
+  `)
+
+  await user.click(screen.getByRole('button'))
+  await screen.findByRole('button', { name: /saving/i })
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <form>
+        <input
+          name="x"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Saving…
+        </button>
+      </form>
+    </div>
+  `)
 
   resolve()
-  // Once the action settles the button returns to its idle state.
-  expect(await screen.findByRole('button', { name: 'Save' })).not.toBeDisabled()
+  await screen.findByRole('button', { name: 'Save' })
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <form>
+        <input
+          name="x"
+          type="text"
+          value=""
+        />
+        <button
+          type="submit"
+        >
+          Save
+        </button>
+      </form>
+    </div>
+  `)
 })

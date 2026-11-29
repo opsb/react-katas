@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { todoReducer, TodoApp } from '../src/12_reducer'
 
@@ -18,11 +18,60 @@ it('reducer adds, toggles, and removes', () => {
 
 it('TodoApp adds and toggles via the UI', async () => {
   const user = userEvent.setup()
-  render(<TodoApp />)
+  const { container } = render(<TodoApp />)
+
   await user.type(screen.getByRole('textbox'), 'milk')
   await user.click(screen.getByRole('button', { name: 'add' }))
-  const item = screen.getByRole('listitem')
-  expect(within(item).getByText('milk')).toBeInTheDocument()
-  await user.click(within(item).getByRole('button', { name: 'toggle' }))
-  expect(within(item).getByRole('button', { name: 'toggle' })).toHaveAttribute('data-done', 'true')
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <input
+        type="text"
+        value=""
+      />
+      <button>
+        add
+      </button>
+      <ul>
+        <li>
+          milk
+          <button
+            data-done="false"
+          >
+            toggle
+          </button>
+          <button>
+            remove
+          </button>
+        </li>
+      </ul>
+    </div>
+  `)
+
+  await user.click(screen.getByRole('button', { name: 'toggle' }))
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <input
+        type="text"
+        value=""
+      />
+      <button>
+        add
+      </button>
+      <ul>
+        <li>
+          milk
+          <button
+            data-done="true"
+          >
+            toggle
+          </button>
+          <button>
+            remove
+          </button>
+        </li>
+      </ul>
+    </div>
+  `)
 })

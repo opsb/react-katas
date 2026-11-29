@@ -11,11 +11,16 @@ import type { ReactNode } from 'react'
 export const LocaleContext = createContext<string>('en')
 
 export function LocaleProvider({ locale, children }: { locale: string; children: ReactNode }) {
-  // TODO: provide `locale` using the legacy <LocaleContext.Provider value={locale}> form.
+  // Wraps its children with a locale, making it available to any
+  // descendant that asks for it.
+  // Specifically using the legacy <LocaleContext.Provider value={…}>
+  // form — that's the whole reason this appendix exists. Compare
+  // with kata 11, which uses the React 19 shorthand.
   return <>{children}</>
 }
 
 export function CurrentLocale() {
-  // TODO: useContext(LocaleContext) and render <p data-testid="locale">{locale}</p>.
+  // Reads the surrounding locale and renders it inside a paragraph
+  // tagged `data-testid="locale"`.
   return null
 }

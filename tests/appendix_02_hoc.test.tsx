@@ -14,10 +14,28 @@ function Display({ label, count, increment }: Props) {
 it('injects count and increment into the wrapped component', async () => {
   const user = userEvent.setup()
   const Counted = withCounter(Display)
-  render(<Counted label="hits" />)
-  const button = screen.getByRole('button')
-  expect(button).toHaveTextContent('hits: 0')
-  await user.click(button)
-  await user.click(button)
-  expect(button).toHaveTextContent('hits: 2')
+  const { container } = render(<Counted label="hits" />)
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button>
+        hits
+        :
+        0
+      </button>
+    </div>
+  `)
+
+  await user.click(screen.getByRole('button'))
+  await user.click(screen.getByRole('button'))
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button>
+        hits
+        :
+        2
+      </button>
+    </div>
+  `)
 })

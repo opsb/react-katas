@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { Modal } from '../src/17_portals'
 
 it('renders into the supplied container, not the parent tree', () => {
@@ -14,9 +14,27 @@ it('renders into the supplied container, not the parent tree', () => {
     </div>
   )
 
-  expect(container.querySelector('[role="dialog"]')).toBeNull()
-  expect(portalRoot.querySelector('[role="dialog"]')).not.toBeNull()
-  expect(screen.getByText('portal child')).toBeInTheDocument()
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <div
+        id="app"
+      />
+    </div>
+  `)
+
+  expect(portalRoot).toMatchInlineSnapshot(`
+    <div
+      id="portal-root"
+    >
+      <div
+        role="dialog"
+      >
+        <p>
+          portal child
+        </p>
+      </div>
+    </div>
+  `)
 
   document.body.removeChild(portalRoot)
 })

@@ -5,8 +5,8 @@
 type Props = { title: string; description: string }
 
 export function PageHead(_props: Props) {
-  // TODO: render <title>{title}</title> and
-  //              <meta name="description" content={description} />.
-  // No need to import anything special — just JSX.
+  // Sets the page title and meta description. In React 19 you just
+  // render <title> and <meta> elements right inside this component
+  // — React lifts them up into the document head for you.
   return null
 }

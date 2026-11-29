@@ -7,7 +7,9 @@
 type Props = { query: string }
 
 export function SearchEcho(_props: Props) {
-  // TODO: const deferred = useDeferredValue(query, '(loading)').
-  // Render <p data-testid="echo">{deferred}</p>.
+  // Echoes the search query, with a twist: on the very first render
+  // the line shows the placeholder "(loading)" instead of the real
+  // query — the deferred value catches up on the next render.
+  // (The echo line is tagged `data-testid="echo"` for the test.)
   return null
 }

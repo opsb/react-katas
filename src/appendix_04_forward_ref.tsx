@@ -8,7 +8,10 @@ import { forwardRef } from 'react'
 type Props = { placeholder?: string }
 
 export const FancyInput = forwardRef<HTMLInputElement, Props>((_props, _ref) => {
-  // TODO: return <input ref={ref} placeholder={placeholder} />.
+  // A text field that exposes its underlying DOM node to the parent
+  // — but written the legacy way, with `forwardRef`. Compare with
+  // kata 25, where the same component just accepts `ref` as a
+  // regular prop.
   return null
 })
 FancyInput.displayName = 'FancyInput'

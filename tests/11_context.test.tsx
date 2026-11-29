@@ -1,16 +1,32 @@
-import { render, screen } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { ThemedApp, ThemedButton } from '../src/11_context'
 
 it('uses the default theme when no provider', () => {
-  render(<ThemedButton />)
-  expect(screen.getByRole('button')).toHaveAttribute('data-theme', 'light')
+  const { container } = render(<ThemedButton />)
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button
+        data-theme="light"
+      >
+        Click
+      </button>
+    </div>
+  `)
 })
 
 it('reads the provided theme via the React 19 shorthand', () => {
-  render(
+  const { container } = render(
     <ThemedApp theme="dark">
       <ThemedButton />
     </ThemedApp>
   )
-  expect(screen.getByRole('button')).toHaveAttribute('data-theme', 'dark')
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button
+        data-theme="dark"
+      >
+        Click
+      </button>
+    </div>
+  `)
 })

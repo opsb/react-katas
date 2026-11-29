@@ -4,7 +4,7 @@ import { Tabs, Tab, Panel } from '../src/18_compound_components'
 
 it('shows the panel matching the active tab', async () => {
   const user = userEvent.setup()
-  render(
+  const { container } = render(
     <Tabs defaultValue="a">
       <Tab value="a">Tab A</Tab>
       <Tab value="b">Tab B</Tab>
@@ -13,13 +13,37 @@ it('shows the panel matching the active tab', async () => {
     </Tabs>
   )
 
-  expect(screen.getByText('A content')).toBeInTheDocument()
-  expect(screen.queryByText('B content')).not.toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Tab A' })).toHaveAttribute('data-active', 'true')
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button
+        data-active="true"
+      >
+        Tab A
+      </button>
+      <button
+        data-active="false"
+      >
+        Tab B
+      </button>
+      A content
+    </div>
+  `)
 
   await user.click(screen.getByRole('button', { name: 'Tab B' }))
 
-  expect(screen.queryByText('A content')).not.toBeInTheDocument()
-  expect(screen.getByText('B content')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Tab B' })).toHaveAttribute('data-active', 'true')
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button
+        data-active="false"
+      >
+        Tab A
+      </button>
+      <button
+        data-active="true"
+      >
+        Tab B
+      </button>
+      B content
+    </div>
+  `)
 })

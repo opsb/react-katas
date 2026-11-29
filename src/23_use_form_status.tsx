@@ -5,13 +5,16 @@
 type Props = { onSubmit: (formData: FormData) => Promise<void> }
 
 export function SubmitButton() {
-  // TODO: import { useFormStatus } from 'react-dom'.
-  // const { pending } = useFormStatus()
-  // Render <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save'}</button>.
+  // The form's submit button. It reads the surrounding form's
+  // pending state without being passed it as a prop. While the
+  // form's action is in flight the button is disabled and reads
+  // "Saving…"; the rest of the time it's enabled and reads "Save".
   return null
 }
 
 export function SaveForm(_props: Props) {
-  // TODO: render <form action={onSubmit}> containing an <input name="x"> and <SubmitButton />.
+  // A single-field form (the field is named "x") wrapped around
+  // `onSubmit`. The submit button lives in <SubmitButton />, which
+  // figures out the form is busy without being passed a flag.
   return null
 }

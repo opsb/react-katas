@@ -7,14 +7,58 @@ it('shows the optimistic message immediately, replaced after send resolves', asy
   let resolveSend: () => void = () => {}
   const send = () => new Promise<void>((r) => { resolveSend = r })
 
-  render(<Chat initial={['hi']} send={send} />)
+  const { container } = render(<Chat initial={['hi']} send={send} />)
 
   await user.type(screen.getByRole('textbox'), 'second')
   await user.click(screen.getByRole('button', { name: 'Send' }))
+  await screen.findByText(/second \(sending…\)/)
 
-  expect(await screen.findByText(/second \(sending…\)/)).toBeInTheDocument()
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <form>
+        <input
+          name="text"
+          type="text"
+          value=""
+        />
+        <button>
+          Send
+        </button>
+      </form>
+      <ul>
+        <li>
+          hi
+        </li>
+        <li>
+          second (sending…)
+        </li>
+      </ul>
+    </div>
+  `)
 
   resolveSend()
-  expect(await screen.findByText('second')).toBeInTheDocument()
-  expect(screen.queryByText(/sending…/)).not.toBeInTheDocument()
+  await screen.findByText('second')
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <form>
+        <input
+          name="text"
+          type="text"
+          value=""
+        />
+        <button>
+          Send
+        </button>
+      </form>
+      <ul>
+        <li>
+          hi
+        </li>
+        <li>
+          second
+        </li>
+      </ul>
+    </div>
+  `)
 })

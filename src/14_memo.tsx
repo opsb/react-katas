@@ -1,23 +1,27 @@
 // Kata 14 — React.memo / useMemo / useCallback
 
-import type { ReactElement } from 'react'
+import { memo, useState, type ReactElement } from 'react'
 
 export let childRenderCount = 0
 export function resetChildRenderCount() { childRenderCount = 0 }
 
 type ChildProps = { label: string; onPing: () => void }
 
-// TODO: wrap this component in React.memo so it only re-renders when its props
-// have actually changed (referentially).
-export function Child(_props: ChildProps): ReactElement {
+// Wrap this component so it only re-renders when its props
+// actually change (referentially) — that's the whole point of
+// the kata, since the test counts how many times it renders.
+export const Child = memo(function(_props: ChildProps): ReactElement {
   childRenderCount++
-  // TODO: render <button onClick={onPing}>{label}</button>
+  // Renders a button labelled `label` that calls `onPing` when clicked.
   return <></>
-}
+})
 
 export function Parent() {
-  // TODO: useState count starting at 0 + a "+" button that increments it.
-  // Pass <Child label="ping" onPing={...} /> a STABLE onPing via useCallback
-  // so Child does not re-render when count changes.
-  return null
+  // Holds a counter that starts at 0 and bumps up each time the user
+  // clicks "+". Renders <Child label="ping" onPing={...} /> alongside
+  // the counter. The trick: the `onPing` you pass down has to keep
+  // the same identity across renders, otherwise the memoised Child
+  // re-renders when the counter changes — and the test would catch it.
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(count +1)}>+</button>
 }

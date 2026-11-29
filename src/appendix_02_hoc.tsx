@@ -11,8 +11,10 @@ import type { ComponentType } from 'react'
 type Injected = { count: number; increment: () => void }
 
 export function withCounter<P extends object>(_Wrapped: ComponentType<P & Injected>) {
-  // TODO: return a function component that holds count state
-  //       and renders <Wrapped {...props} count={count} increment={increment} />.
+  // Wraps a component, giving it a `count` and an `increment`
+  // function injected as extra props. The inner component doesn't
+  // need to know they came from a wrapper — they look like its
+  // own props.
   return function Wrapper(_props: P) {
     return null
   }

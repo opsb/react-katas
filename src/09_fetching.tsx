@@ -3,12 +3,45 @@
 // In modern React, prefer Suspense + use(promise) (see kata 20).
 // This kata is the imperative pattern you'll still see in older code.
 
-type Props = { fetcher: () => Promise<string[]> }
+import { useEffect, useState } from "react";
 
-export function UserList(_props: Props) {
-  // TODO: in useEffect, call fetcher() and store the result.
-  // Render <p>Loading...</p> while pending,
-  //        <p>Error</p> if it rejects,
-  //        otherwise a <ul> with one <li> per item.
-  return null
+type Props = { fetcher: () => Promise<string[]> };
+
+type UserState = "loading" | "error" | string[];
+
+export function UserList({ fetcher }: Props) {
+  // Fetches a list of users via the supplied `fetcher` function.
+  // While the request is in flight the line "Loading..." shows.
+  // If it rejects, the line "Error" shows instead.
+  // Once it resolves, the loading line is replaced by a list with
+  // one entry per user.
+
+  const [userState, setUserState] = useState<UserState>("loading");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetcher()
+      .then((users) => {
+        if (!cancelled) setUserState(users);
+      })
+      .catch(() => {
+        if (!cancelled) setUserState("error");
+      });
+    return () => {cancelled = true};
+  }, [fetcher]);
+
+  switch (userState) {
+    case "loading":
+      return <p>Loading...</p>;
+    case "error":
+      return <p>Error</p>;
+    default:
+      return (
+        <ul>
+          {userState.map((user) => (
+            <li key={user}>{user}</li>
+          ))}
+        </ul>
+      );
+  }
 }

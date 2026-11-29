@@ -3,17 +3,12 @@
 type Props = { initial: string[]; send: (msg: string) => Promise<void> }
 
 export function Chat(_props: Props) {
-  // TODO: useState messages = initial.
-  // useOptimistic(messages, (state, optimistic: string) => [...state, `${optimistic} (sending…)`]).
-  //
-  // <form action={async (formData) => {
-  //   const text = formData.get('text') as string
-  //   addOptimistic(text)
-  //   await send(text)
-  //   setMessages(m => [...m, text])
-  // }}>
-  //   <input name="text" /><button>Send</button>
-  // </form>
-  // <ul>{optimisticMessages.map((m, i) => <li key={i}>{m}</li>)}</ul>
+  // A tiny chat list. The user types a message into the "text"
+  // field, presses "Send", and the message immediately shows up
+  // in the list with " (sending…)" after it — even though the
+  // network call hasn't finished yet. Once `send` resolves, that
+  // optimistic entry is replaced by the final, confirmed message.
+  // The form is a single text field (named "text") and a button
+  // labelled "Send".
   return null
 }

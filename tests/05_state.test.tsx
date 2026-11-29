@@ -4,9 +4,32 @@ import { Counter } from '../src/05_state'
 
 it('starts at 0 and increments', async () => {
   const user = userEvent.setup()
-  render(<Counter />)
-  expect(screen.getByText('Count: 0')).toBeInTheDocument()
+  const { container } = render(<Counter />)
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <p>
+        Count:
+        0
+      </p>
+      <button>
+        +
+      </button>
+    </div>
+  `)
+
   await user.click(screen.getByRole('button', { name: '+' }))
   await user.click(screen.getByRole('button', { name: '+' }))
-  expect(screen.getByText('Count: 2')).toBeInTheDocument()
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <p>
+        Count:
+        2
+      </p>
+      <button>
+        +
+      </button>
+    </div>
+  `)
 })

@@ -14,18 +14,23 @@ import type { ReactNode } from 'react'
 
 type TabsProps = { defaultValue: string; children: ReactNode }
 export function Tabs(_props: TabsProps) {
-  // TODO: hold active value in state, expose via a context to Tab/Panel.
+  // The wrapping container. Tracks which tab is currently active
+  // (starting at `defaultValue`) and shares it with the Tab and
+  // Panel descendants below it.
   return null
 }
 
 type TabProps = { value: string; children: ReactNode }
 export function Tab(_props: TabProps) {
-  // TODO: render <button data-active="true|false" onClick={() => setActive(value)}>
+  // A clickable tab button. Renders its `children` as the label.
+  // Carries `data-active="true|false"` to mark whether this tab is
+  // the currently active one. Clicking it makes it the active tab.
   return null
 }
 
 type PanelProps = { value: string; children: ReactNode }
 export function Panel(_props: PanelProps) {
-  // TODO: render children only when this panel's value matches the active value.
+  // Content for a tab. Shows its `children` only while this panel's
+  // `value` matches the active tab; otherwise renders nothing.
   return null
 }

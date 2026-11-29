@@ -1,8 +1,9 @@
 // Kata 16 — Suspense + lazy
 
-// TODO: import { lazy, Suspense } from 'react'.
-// Use lazy() to load `./16_suspense_inner` and render it inside a Suspense
-// boundary with fallback={<p>Loading kata…</p>}.
+// Loads `./16_suspense_inner` on demand — its bundle isn't fetched
+// until LazyHost actually renders. While the chunk is on its way,
+// a fallback line "Loading kata…" shows in its place; once the
+// module arrives, its content takes over.
 
 export function LazyHost() {
   return null

@@ -9,15 +9,18 @@ export const FlagContext = createContext<boolean>(false)
 
 type AsyncProps = { promise: Promise<string> }
 export function AsyncMessage(_props: AsyncProps) {
-  // TODO: import { use } from 'react'.
-  // Read the resolved value with use(promise) and render <p>{value}</p>.
+  // Suspense-friendly: unwraps the supplied `promise` and renders
+  // its resolved string. While the promise is still pending, this
+  // throws upwards so the surrounding Suspense boundary can show
+  // a fallback.
   return null
 }
 
 type FlaggedProps = { showFlag: boolean }
 export function Flagged(_props: FlaggedProps) {
-  // TODO: only call use(FlagContext) when showFlag is true.
-  // When showFlag is false, render <p>hidden</p>.
-  // When true, render <p>flag: {flag ? 'on' : 'off'}</p>.
+  // Reads the surrounding flag context, but only when `showFlag` is
+  // true. When `showFlag` is false, the context isn't read at all
+  // and the line just says "hidden". When true, the line shows
+  // "flag: on" or "flag: off" depending on the current flag value.
   return null
 }

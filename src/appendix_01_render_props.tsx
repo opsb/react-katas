@@ -13,6 +13,9 @@ import type { ReactNode } from 'react'
 type Props = { children: (api: { on: boolean; toggle: () => void }) => ReactNode }
 
 export function Toggle(_props: Props) {
-  // TODO: useState for `on`, define toggle, call children({ on, toggle }).
+  // Holds an on/off boolean internally. Instead of rendering a fixed
+  // UI, it calls its `children` function with `{ on, toggle }` and
+  // renders whatever that function returns — letting the caller
+  // decide how to display the state.
   return null
 }

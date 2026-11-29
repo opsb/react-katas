@@ -14,9 +14,23 @@ it('useToggle flips a boolean', () => {
 
 it('ToggleDemo flips its label', async () => {
   const user = userEvent.setup()
-  render(<ToggleDemo />)
-  const button = screen.getByRole('button')
-  expect(button).toHaveTextContent('off')
-  await user.click(button)
-  expect(button).toHaveTextContent('on')
+  const { container } = render(<ToggleDemo />)
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button>
+        off
+      </button>
+    </div>
+  `)
+
+  await user.click(screen.getByRole('button'))
+
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <button>
+        on
+      </button>
+    </div>
+  `)
 })

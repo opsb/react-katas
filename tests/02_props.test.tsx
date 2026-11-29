@@ -1,21 +1,48 @@
-import { render, screen } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { Hello } from '../src/02_props'
 
 it('uses the name prop', () => {
-  render(<Hello name="Ada" />)
-  expect(screen.getByText('Hello, Ada!')).toBeInTheDocument()
+  const { container } = render(<Hello name="Ada" />)
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <footer>
+        <p>
+          Hello, Ada!
+        </p>
+      </footer>
+    </div>
+  `)
 })
 
 it('defaults name to "friend"', () => {
-  render(<Hello />)
-  expect(screen.getByText('Hello, friend!')).toBeInTheDocument()
+  const { container } = render(<Hello />)
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <footer>
+        <p>
+          Hello, friend!
+        </p>
+      </footer>
+    </div>
+  `)
 })
 
 it('renders children inside a footer', () => {
-  render(
+  const { container } = render(
     <Hello>
       <span>signed</span>
     </Hello>
   )
-  expect(screen.getByRole('contentinfo')).toHaveTextContent('signed')
+  expect(container).toMatchInlineSnapshot(`
+    <div>
+      <footer>
+        <p>
+          Hello, friend!
+        </p>
+        <span>
+          signed
+        </span>
+      </footer>
+    </div>
+  `)
 })

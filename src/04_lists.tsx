@@ -2,7 +2,8 @@
 
 type Props = { items: string[] }
 
-export function List(_props: Props) {
-  // TODO: render a <ul> with one <li> per item, each with a stable key.
-  return null
+export function List({ items }: Props) {
+  return <ul>{items.map((item) => 
+    (<li>{item}</li>)
+  )}</ul>
 }
